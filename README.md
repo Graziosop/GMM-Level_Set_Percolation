@@ -4,7 +4,7 @@
 
 Department of Mathematics, Southern University of Science and Technology
 
-November 2026
+October 2026
 
 ## Abstract
 
