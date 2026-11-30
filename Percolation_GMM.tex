@@ -1,0 +1,939 @@
+\documentclass[12pt,a4paper]{article}
+
+% Core packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs,bm,bbm}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+% Page layout and links 
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=teal,urlcolor=magenta]{hyperref}
+\hypersetup{
+  pdftitle={Level-Set Percolation for the Gaussian Membrane Model on Regular Trees},
+  pdfauthor={Wenpeng Dong},
+  pdfcreator={Wenpeng Dong},
+  urlcolor=black
+}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+% Quick macros 
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\1}{\mathbbm{1}}
+
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\set}[1]{\left\{ #1 \right\}}
+
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\HS}{\mathrm{HS}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}
+\newtheorem*{ex}{Example}
+\newtheorem{rem}{Remark}
+
+\theoremstyle{remark}
+\newtheorem*{rmk}{Remark}
+
+% others
+\linespread{1.2}
+\let\oldnewline\\
+\renewcommand{\\}{\oldnewline[0.3\baselineskip]}
+
+
+
+
+% Metadata
+\title{Level-Set Percolation for the Gaussian Membrane Model on Regular Trees}
+\author{
+    Wenpeng Dong\\[0.4em]
+    {\small Department of Mathematics}\\[-0.2em]
+    {\small Southern University of Science and Technology}\\[-0.2em]
+    {\small\href{mailto:12311207@mail.sustech.edu.cn}
+    {12311207@mail.sustech.edu.cn}}
+}
+\date{\small October 2026}
+
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Leb}{Leb}
+
+\begin{document}
+
+\begingroup
+\linespread{1}\selectfont
+
+\maketitle
+
+\begin{abstract}
+We study level-set percolation for the Gaussian membrane model (GMM) on an infinite $m$-regular tree, where $m\geq3$. In analogy with the approach to the Gaussian free field (GFF) in \cite{ref1}, we establish a two-dimensional Markov structure and investigate an associated non-self-adjoint transition operator. We use this operator to prove that there is a finite critical height $h_*\in\R$, and later we show that $h_*$ is actually strictly positive. We show that for $h<h_*$, the upper level set of the GMM contains an infinite connected component almost surely, whereas for $h\ge h_*$, all its connected components are almost surely finite.
+\end{abstract}
+
+\tableofcontents
+\endgroup
+
+\clearpage
+
+\setcounter{section}{-1}
+\section{Introduction}
+The Gaussian membrane model (GMM) is a Gaussian random surface model whose energy is determined by the discrete bilaplacian; see \eqref{eq:gmm} below for a precise definition and \cite{ref6} for further background. Its study has received considerable attention in the literature. Previous studies on lattices have investigated entropic repulsion and extremes \cite{ref2,ref3}, as well as scaling limits \cite{ref4}. Unlike the Gaussian free field (GFF), the GMM has no known representation of its covariance as the Green function of an underlying stochastic process, although a random walk representation is available; see \cite[Section~3]{ref6}.\\
+For level-set percolation of the membrane model on $\mathbb{Z}^d$, $d\geq 5$, Chiarini and Nitzschner \cite{ref5} established the existence of a non-trivial percolation phase transition at a finite critical height and proved its strict positivity in sufficiently high dimensions. Muirhead \cite{Muirhead2024} subsequently established the sharpness of the phase transition within a general framework for strongly correlated Gaussian fields; see also \cite{MuirheadSevero2024} for related results on the decay of subcritical connection probabilities. On regular trees, the existence of the infinite-volume membrane model and the behavior of its maximum were studied in \cite{ref6}.\\
+Level-set percolation of the GFF on regular trees was studied by Sznitman \cite{ref1}, who characterized the critical height through a spectral approach. Further results on subcritical and supercritical clusters were obtained in \cite{ref7}, while the critical and near-critical regimes were investigated in \cite{CernyLocher2025}; see also \cite{CernyLocherScaling2025} for scaling limits of critical clusters. For level-set percolation of the GFF on more general trees, we refer to \cite{AbacherliSznitman2018,DrewitzGalloPrevost2024}.\\
+In this paper, we investigate level-set percolation of the GMM on an infinite regular tree. Our approach builds on the spectral method developed in \cite{ref1} for the GFF. We establish a two-dimensional Markov structure and use it to characterize the critical height through the spectral radius of an associated non-self-adjoint operator.\\
+We now state our results in more detail. Let $T=(V_T,E_T)$ be an infinite $m$-regular tree, where $m\in\N$ and $m\geq3$, and set $q=m-1$. For $x,y\in V_T$, we denote their graph distance by $d(x,y)$, and write $[x,y]$ for the unique finite geodesic joining them; we write $x\sim y$ if they are nearest neighbors. For a function $f:V_T\to\R$, define the normalized discrete Laplacian by
+\[
+  \Delta f(x)=\frac1m\sum_{y\sim x}\bigl(f(y)-f(x)\bigr), \qquad x\in V_T.
+\]
+For a finite set $\Lambda\subset V_T$, the GMM with zero boundary conditions outside $\Lambda$ is defined to be the probability measure \cite[Eq.~(1.1) and Lemma~1]{ref6}
+\begin{equation}\label{eq:gmm}
+  \P_\Lambda(d\phi) =\frac{1}{Z_\Lambda} \exp\!\left\{-\frac12\sum_{x\in V_T}(\Delta\phi(x))^2\right\} \prod_{x\in\Lambda}d\phi_x \prod_{x\notin\Lambda}\delta_0(d\phi_x),
+\end{equation}
+where $Z_\Lambda$ is the normalizing constant and $\delta_0$ is the Dirac measure at zero. Fix a vertex $o\in V_T$ and let $\Lambda_n=\{x\in V_T:d(o,x)\leq n\}$. By \cite[Theorem~2]{ref6}, measures $\P_{\Lambda_n}$ converge weakly to a centered Gaussian measure $\P$ on $\R^{V_T}$. We call the field $\phi=(\phi_x)_{x\in V_T}$ under $\P$ the Gaussian membrane model (GMM) on $T$, and write $\E$ for expectation under $\P$.\\
+Its covariance is given by \cite[Lemma~9]{ref6}:
+\begin{equation}\label{eq:cov}
+  G(x,y):=\E[\phi_x\phi_y] =\frac{(d+1)m(m-2)+2}{(m-2)^3(m-1)^{d-1}}, \qquad d=d(x,y),\quad x,y\in V_T.
+\end{equation}
+Set $g_d=G(x,y)$ when $d(x,y)=d$. It follows from \eqref{eq:cov} that, for all $r,s\in\N$,
+\begin{equation}\label{eq:g-rec}
+  g_{r+s+1}=\frac{r+1}{q^r}g_{s+1}-\frac{r}{q^{r+1}}g_s.
+\end{equation}
+For $h\in\R$, let
+\[
+\{\phi\geq h\}:=\{x\in V_T:\phi_x\geq h\}
+\]
+be the upper level set, equipped with the edges inherited from $T$.\\
+We will prove the following main result.
+
+\begin{thm}\label{thm:main}
+There exists a unique finite critical height $h_*\in\R_{>0}$ such that:
+\\
+If $h<h_*$, then $\{\phi\geq h\}$ contains an infinite connected component almost surely;\\
+If $h\ge h_*$, then all connected components of $\{\phi\geq h\}$ are almost surely finite.
+\end{thm}
+
+\noindent This paper is organized as follows. In \hyperref[sec:markov]{Section~\ref*{sec:markov}}, we show that the set of consecutive field values has a Markov structure. In \hyperref[sec:operator]{Section~\ref*{sec:operator}}, we study the Markov transition operator, show that the map to its spectral radius: $h\mapsto\lambda_h$ is a strictly decreasing homeomorphism from $\R$ onto $(0,q)$ and use it to find the critical height $h_*\in\R$. In \hyperref[sec:positivity]{Section~\ref*{sec:positivity}}, we prove that $h_*$ is actually strictly positive. \hyperref[sec:supercritical]{Section~\ref*{sec:supercritical}} and \hyperref[sec:subcritical]{Section~\ref*{sec:subcritical}} prove the assertions for $h<h_*$ and $h\ge h_*$ of \hyperref[thm:main]{Theorem~\ref*{thm:main}}, respectively.
+
+\paragraph{Notation.}
+Throughout, $\N=\{0,1,2,\ldots\}$.\\
+For adjacent vertices $x,x'\in V_T$, we define the forward and backward trees as
+\begin{equation}\label{eq:trees}
+  T^+_{x,x'}:=\{y\in V_T:x'\notin[x,y]\}, \qquad T^-_{x,x'}:=V_T\setminus T^+_{x,x'}.
+\end{equation}
+For $1\le r<\infty$ and a measure space $(X,\mu)$, we write
+\[
+ \|f\|_{L^r(\mu)}
+ =\left(\int_X |f|^r\,d\mu\right)^{1/r}.
+\]
+For a bounded linear operator $T$ on $L^2(\mu)$, we leave out the index and simply denote its operator norm by $\|T\|$ and its spectral radius by $r(T)$. The same applies to matrix norms induced by the Euclidean norm.
+\paragraph{Acknowledgements.}
+This work was carried out during a summer research stay
+funded by the Department of Mathematics at the Hong Kong
+University of Science and Technology, under the guidance
+of Maximilian Nitzschner.
+\paragraph{Declaration of AI use.}
+ChatGPT (GPT-5.6 Sol) was used to assist with searching
+the literature, checking mathematical notation, polishing
+the writing, and assessing the feasibility of proposed
+proof strategies. Some of these discussions informed
+the development of the proofs.\\
+I independently verified all mathematical arguments
+and proofs and take full responsibility for all results
+and other content of this manuscript.
+\section{Markov structure}\label{sec:markov}
+
+In this section, we show a decomposition of the GMM and establish the Markov structure of consecutive pairs of field values along a path in \hyperref[lem:markov]{Lemma~\ref*{lem:markov}}. \\
+For random vectors $V\in\R^{d_1}$ and $W\in\R^{d_2}$ with finite second moments, let $\Cov(V,W)\in\R^{d_1\times d_2}$ denote their cross-covariance matrix, and write $\Cov(V)$ for $\Cov(V,V)$. If $V$ and $W$ are jointly centered Gaussian under $\P$ and $\Cov(V)$ is invertible, then by a standard Gaussian calculation, one has
+\begin{align}
+  \E[W\mid V] &=\Cov(W,V)\Cov(V)^{-1}V, \label{eq:reg-mean}\\
+  \Cov(W\mid V) &=\Cov(W)-\Cov(W,V)\Cov(V)^{-1}\Cov(V,W).
+  \label{eq:reg-cov}
+\end{align}
+Fix an oriented edge $(x^-,x)$, with $x^-$ regarded as the parent of $x$. Recalling \eqref{eq:trees}, we define
+$$ T^+:=T^+_{x,x^-}\cup\{x^-\}.$$
+Thus, $T^+$ consists of the forward subtree rooted at $x$ together with its parent $x^-$. We suppress the dependence of $T^+$ on the fixed ordered pair $(x^-,x)$ in the notation.\\
+Let $y_1,\ldots,y_q$ be the children of $x$. For each $i\in\{1,\ldots,q\}$, let $z_{i,1},\ldots,z_{i,q}$ be the children of $y_i$. An oriented edge is written $e=(e^-,e^+)$, with $e^-$ the parent of $e^+$. For $n\in\N$, set
+\begin{align*}
+  T_n^+&:=\{v\in T^+_{x,x^-}:d(x,v)=n\},\\
+  T_{\le n}^+&:=\{x^-\}\cup\bigcup_{k=0}^n T_k^+,\\
+  T_{n,\mathrm{edge}}^+&:=\{(v^-,v):v\in T_n^+\},
+\end{align*}
+where $v^-$ is the parent of $v$. The tree structure is illustrated in the following diagram.
+
+\par
+\vspace{0.4em}
+\begingroup
+\centering
+\begin{tikzpicture}[
+    scale=0.70,
+    vertex/.style={circle, fill=black, inner sep=2pt},
+    edge/.style={line width=0.9pt},
+    every node/.style={font=\small}
+]
+
+% Vertices
+\node[vertex] (xminus) at (0,3.2) {};
+\node[vertex] (x)      at (0,2.0) {};
+\node[vertex] (y1)     at (-1.7,0.5) {};
+\node[vertex] (yq)     at (1.7,0.5) {};
+\node[vertex] (z11)    at (-2.8,-1.2) {};
+\node[vertex] (z1q)    at (-0.6,-1.2) {};
+
+% Edges
+\draw[edge] (xminus) -- (x);
+\draw[edge] (x) -- (y1);
+\draw[edge] (x) -- (yq);
+\draw[edge] (y1) -- (z11);
+\draw[edge] (y1) -- (z1q);
+
+% Vertex labels
+\node[right=7pt] at (xminus) {$x^{-}$};
+\node[right=7pt] at (x) {$x$};
+\node[left=8pt]  at (y1) {$y_1$};
+\node[right=8pt] at (yq) {$y_q$};
+\node[below=7pt] at (z11) {$z_{1,1}$};
+\node[below=7pt] at (z1q) {$z_{1,q}$};
+
+% Omitted children
+\foreach \p in {(0,1.55),(0,1.25),(0,0.95)}
+    \fill \p circle (0.9pt);
+
+\foreach \p in {(-1.7,0.05),(-1.7,-0.25),(-1.7,-0.55)}
+    \fill \p circle (0.9pt);
+
+\end{tikzpicture}
+\par
+\endgroup
+
+\begin{lem}[Gaussian decomposition and Markov structure]\label{lem:markov}
+For $z\in T^+_{y_1,x}\setminus\{y_1\}$, write $r=d(z,y_1)$ and define
+\begin{equation}\label{eq:residual}
+  \xi_z:=\phi_z-\frac{r+1}{q^r}\phi_{y_1}+\frac{r}{q^{r+1}}\phi_x.
+\end{equation}
+Under $\P$, $(\xi_z)_{z\in T^+_{y_1,x}\setminus\{y_1\}}$ is a centered Gaussian field and is independent of
+\[
+  \sigma(\phi_w:w\in T^-_{y_1,x}\cup\{y_1\}).
+\]
+Consequently, along any fixed infinite path $(x_n)_{n\ge0}$ in $T$ directed away from its initial vertex $x_0$, the process $(\phi_{x_n},\phi_{x_{n+1}})_{n\ge0}$ is a two-dimensional Markov chain.
+Its one-step transition kernel at $(a,b)$ is the law of $(b,Y)$, where\begin{equation}\label{eq:transition} Y\sim\mathcal N(\mu(a,b),\sigma^2), \qquad \mu(a,b)=\frac{2}{q}b-\frac{1}{q^2}a, \qquad \sigma^2=\frac{m^3}{q^3}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Let $w\in T^-_{y_1,x}$ and set $s=d(x,w)$. Since the path from $z$ to $w$ passes through $y_1$ and $x$, identity~\eqref{eq:g-rec} gives
+\[
+  \Cov(\xi_z,\phi_w) =g_{r+s+1}-\frac{r+1}{q^r}g_{s+1} +\frac{r}{q^{r+1}}g_s=0.
+\]
+The explicit covariance~\eqref{eq:cov} also yields
+\[
+  \Cov(\xi_z,\phi_{y_1}) =g_r-\frac{r+1}{q^r}g_0+\frac{r}{q^{r+1}}g_1=0.
+\]
+Since these random variables are joint Gaussian, this implies the independence. In particular,
+\[
+  \phi_{z_{1,1}}=\frac{2}{q}\phi_{y_1}-\frac{1}{q^2}\phi_x+\epsilon_{1,1},
+\]
+where $\epsilon_{1,1}\sim\mathcal N(0,m^3/q^3)$ is independent of the field on $T^-_{y_1,x}\cup\{y_1\}$ with its variance given by \eqref{eq:cov}.\\
+Along any path directed away from its initial vertex, the same decomposition expresses each new field value in terms of the preceding two field values and a Gaussian noise term independent of the past. This proves the Markov structure and \eqref{eq:transition}.\end{proof}
+
+\begin{rmk}
+The Markov structure does not imply that the process can be simply treated as a branching Markov chain like the construction for the GFF in \cite[Section~3]{ref1}. Indeed, conditionally on $(\phi_x,\phi_{y_1})$, the field values at distinct children of $y_1$ remain correlated. However, \hyperref[lem:markov]{Lemma~\ref*{lem:markov}} yields that the fields on $T^+_{y_i,x}\setminus\{y_i\}$, $1\le i\le q$, are independent given $(\phi_{x^-},\phi_x,\phi_{y_1},\ldots,\phi_{y_q})$, that is, the conditional independence of fields in different further forward subtrees, which still allows us to analyze the level-set percolation in a way analogous to \cite[Section~3]{ref1}.
+\end{rmk}
+\noindent When considering a single forward path, we use the notation $x_0,x_1,x_2,\ldots$ and write
+\begin{equation}\label{eq:path-rec}
+  \phi_{x_{n+2}}=\frac{2}{q}\phi_{x_{n+1}}-\frac{1}{q^2}\phi_{x_n}+\epsilon_{n+2},\qquad n\geq0,
+\end{equation}
+where the $\epsilon_{n+2}$ are i.i.d.\ $\mathcal N(0,\sigma^2)$, each independent of the preceding fields along the path.
+\section{Spectral properties of the transition operator}\label{sec:operator}
+
+In this section, we study the transition operator for forward paths in the level set. We will show that the map to its spectral radius is a strictly decreasing homeomorphism from $\R$ onto $(0,q)$, and obtain the hypercontractivity for the supercritical argument in \hyperref[sec:supercritical]{Section~\ref*{sec:supercritical}}.\\
+Let $p(c\mid a,b)$ denote the conditional density of $\phi_{x_2}$ given $(\phi_{x_0},\phi_{x_1})=(a,b)$, where $x_0,x_1,x_2$ are consecutive vertices along a forward path. By \eqref{eq:transition}, under $\mathbb{P}$, for $a,b,c\in\R$,
+\begin{equation}\label{eq:density}
+ p(c\mid a,b) =\frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(c-\mu(a,b))^2}{2\sigma^2}\right).
+\end{equation}
+In analogy with the construction for the GFF in
+\cite[Eqs.~(3.10)--(3.15)]{ref1}, we introduce the Markov transition operator associated with the two-dimensional Markov chain. Let $C_b(\R^2)$ denote the space of bounded continuous functions on $\R^2$. We define the operator $P:C_b(\R^2)\to C_b(\R^2)$ by
+\begin{equation}\label{eq:operator}
+    (Pf)(a,b):=\int_{\R}f(b,c)p(c\mid a,b)\,dc,
+    \qquad (a,b)\in\R^2.
+\end{equation}
+This also defines $P$ on the space of bounded Borel-measurable functions on $\R^2$.\\
+For a fixed $h\in\R$, set $D_h=[h,\infty)^2$ and $\pi_h=\1_{D_h}$. We also use $\pi_h$ to denote multiplication by this indicator. The transition operator restricted to the level set is
+\begin{equation}\label{eq:Qh}
+ (Q_hf)(a,b) =\1_{D_h}(a,b)\int_h^\infty f(b,c)p(c\mid a,b)\,dc =(\pi_hP\pi_hf)(a,b), \qquad (a,b)\in\R^2.
+\end{equation}
+Since each oriented edge has $q$ forward successors, we set
+\begin{equation}\label{eq:Lh}
+ L_h=qQ_h.
+\end{equation}
+We furthermore consider the stationary measure, which is an invariant measure for the two-dimensional Markov process. Indeed,
+\begin{equation}\label{eq:nu2}
+ \nu_2=\mathcal N(0,\Sigma), \qquad \Sigma=\begin{pmatrix}g_0&g_1\\g_1&g_0\end{pmatrix}.
+\end{equation}
+As in \cite[Section~3]{ref1}, the invariance $\nu_2P=\nu_2$ and Jensen's inequality imply that $P$ extends uniquely to a contraction on $L^2(\nu_2)$. With the notation introduced in the Introduction, we have
+\[
+\|P\|\le1,\qquad \|Q_h\|\le1,\qquad \|L_h\|\le q.
+\]
+Denote the spectral radius of $L_h$ by
+\begin{equation}\label{eq:radius}
+ \lambda_h=r(L_h).
+\end{equation}
+The following proposition is the analogue of
+\cite[Proposition~3.1]{ref1} for the membrane model.
+Unlike in the GFF setting, the operator $L_h$ is not
+self-adjoint, and its spectral radius need not coincide
+with its operator norm.
+\begin{prop}\label{prop:spectral}
+The map $h\mapsto\lambda_h$ is a strictly decreasing homeomorphism from $\R$ to $(0,q)$. In particular, there is a unique finite level $h_*$ such that $\lambda_{h_*}=1$.
+\end{prop}
+\noindent We will prove this proposition in Sections 2.1--2.4.
+
+\subsection{Two-step transition operator and compactness}
+
+Now we want to analyze the transition operator on the space $L^2(\nu_2)$. Unfortunately, the one-step transition measure from $(a,b)$ is supported on the line $\{(c,d)\in\R^2:c=b\}$, which has $\nu_2$-measure zero. Thus it has no density with respect to $\nu_2$. Instead we consider the two-step transition operator $P^2$, which has the following compactness property.
+
+\begin{lem}\label{lem:compactness}
+The operator $P^2$ is Hilbert--Schmidt on $L^2(\nu_2)$. For every $h\in\R$, the operator $L_h^2$ is also Hilbert--Schmidt and hence compact.
+\end{lem}
+
+\begin{proof}
+Let $x_0,x_1,x_2,x_3\in V_T$ be four consecutive vertices along a forward path, and put
+\[
+ Z_0=(\phi_{x_0},\phi_{x_1})^{\mathsf T}, \qquad Z_2=(\phi_{x_2},\phi_{x_3})^{\mathsf T}.
+\]
+Applying the transition in \eqref{eq:transition} twice, we obtain the conditional law of $Z_2$ given $Z_0=z$ to be $\mathcal N(Az,R)$, where
+\begin{equation}\label{eq:two-step-matrices}
+ A=\begin{pmatrix}-q^{-2}&2q^{-1}\\-2q^{-3}&3q^{-2}\end{pmatrix}, \qquad R=\sigma^2\begin{pmatrix}1&2q^{-1}\\2q^{-1}&1+4q^{-2}\end{pmatrix}.
+\end{equation}
+Indeed, $Z_2=AZ_0+\eta$, with
+\[
+ \eta=\begin{pmatrix}\epsilon_2\\2q^{-1}\epsilon_2+\epsilon_3\end{pmatrix},
+\]
+where $\epsilon_2,\epsilon_3$ are i.i.d. $\mathcal N(0,\sigma^2)$ independent of $Z_0$. The covariance matrix $R$ is positive definite; therefore, the conditional law has a strictly positive density $p_2(z,w)$ with respect to two-dimensional Lebesgue measure $dw$.\\
+Set the stationary density $\rho_2(w)=d\nu_2(w)/dw$ and define
+\begin{equation}\label{eq:k2}
+ k_2(z,w)=\frac{p_2(z,w)}{\rho_2(w)}, \qquad z,w\in\R^2
+\end{equation}
+to be the density of the joint law of $(Z_0,Z_2)$ with respect to $\nu_2\otimes\nu_2$.
+Then
+\begin{equation}\label{eq:P2-kernel}
+ (P^2f)(z)=\int_{\R^2}k_2(z,w)f(w)\,\nu_2(dw).
+\end{equation}
+To compute this density, set
+\[
+ \Gamma=\text{Cov}\begin{pmatrix}Z_0\\Z_2\end{pmatrix}=\begin{pmatrix}\Sigma&C\\C^{\mathsf T}&\Sigma\end{pmatrix}, \qquad C=\begin{pmatrix}g_2&g_3\\g_1&g_2\end{pmatrix}, \qquad \Gamma_0=\begin{pmatrix}\Sigma&0\\0&\Sigma\end{pmatrix}.
+\]
+For $u=(z^{\mathsf T},w^{\mathsf T})^{\mathsf T}\in\R^4$, the Gaussian density formula gives
+\begin{equation}\label{eq:k2-gaussian}
+ k_2(z,w) =\frac{(\det\Gamma_0)^{\frac{1}{2}}}{(\det\Gamma)^{\frac{1}{2}}} \exp\left(-\frac12u^{\mathsf T} (\Gamma^{-1}-\Gamma_0^{-1})u\right).
+\end{equation}
+We will show $P^2$ is a Hilbert--Schmidt operator by showing that $k_2\in L^2(\nu_2\otimes\nu_2)$, i.e.
+\begin{equation}\label{eq:k2-HS}
+ \iint_{\R^2\times\R^2}k_2(z,w)^2\,\nu_2(dz)\nu_2(dw)<\infty.
+\end{equation}
+By \eqref{eq:k2-gaussian}, the left-hand side is a positive constant times the following integral:
+\[
+ \int_{\R^4}\exp\left(-\frac12u^{\mathsf T} (2\Gamma^{-1}-\Gamma_0^{-1})u\right)\,du.
+\]
+Therefore, showing \eqref{eq:k2-HS} reduces to showing that $2\Gamma^{-1}-\Gamma_0^{-1}$ is positive definite. A direct computation gives
+\begin{equation}\label{eq:HS-matrix}
+ 2\Gamma^{-1}-\Gamma_0^{-1} =\frac{1}{(q+1)^3}
+ \begin{pmatrix}
+ (q^4+1)/q&-2(q^2+1)&2q&0\\
+ -2(q^2+1)&(q^4+8q^2+1)/q&-4(q^2+1)&2q\\
+ 2q&-4(q^2+1)&(q^4+8q^2+1)/q&-2(q^2+1)\\
+ 0&2q&-2(q^2+1)&(q^4+1)/q
+ \end{pmatrix}.
+\end{equation}
+Since this matrix is symmetric, Sylvester's criterion allows us to check the positivity of its leading principal minors. These are
+\begin{align*}
+ \Delta_1&=\frac{q^4+1}{q(q+1)^3},\\
+ \Delta_2&=\frac{q^8+4q^6-6q^4+4q^2+1}{q^2(q+1)^6},\\
+ \Delta_3&=\frac{(q-1)^2(q^8-2q^6+18q^4-2q^2+1)}{q^3(q+1)^7},\\
+ \Delta_4&=\frac{(q-1)^8}{q^4(q+1)^4}.
+\end{align*}
+Here $q\ge2$, so $\Delta_1,\Delta_4>0$. To check the remaining two minors, put $y=q^2-1\ge0$. Then
+\begin{align*}
+ q^8+4q^6-6q^4+4q^2+1 &=y^4+8y^3+12y^2+8y+4>0,\\
+ q^8-2q^6+18q^4-2q^2+1 &=y^4+2y^3+18y^2+32y+16>0.
+\end{align*}
+Thus all four leading principal minors are positive and then $2\Gamma^{-1}-\Gamma_0^{-1}$ is positive definite, which proves \eqref{eq:k2-HS} and yields that $P^2$ is Hilbert--Schmidt.\\
+For the successive transitions from $(a,b)$ to $(c,d)$, if both states lie in $D_h$, then $(b,c)\in D_h$ as well. Therefore
+\begin{equation}\label{eq:Lh2}
+ L_h^2=q^2\pi_hP\pi_hP\pi_h=q^2\pi_hP^2\pi_h,
+\end{equation}
+and its kernel on $L^2(\nu_2)$ is
+\begin{equation}\label{eq:kh}
+ k_h(z,w)=q^2\1_{D_h}(z)k_2(z,w)\1_{D_h}(w).
+\end{equation}
+Since $|k_h|\le q^2|k_2|$, this kernel also belongs to $L^2(\nu_2\otimes\nu_2)$, which shows that $L_h^2$ is also Hilbert--Schmidt and hence compact.
+\end{proof}
+
+\subsection{Principal eigenvalue and positive eigenfunctions}
+
+We now consider $L_h^2$ on $L^2(D_h,\nu_2)$, using the restriction of $\nu_2$ to $D_h$. We identify functions in this space with their zero extensions to $\R^2$.
+
+\begin{lem}\label{lem:eigenpair}
+For every $h\in\R$, $\lambda_h>0$ and $\lambda_h^2=r(L_h^2)$ is an algebraically simple eigenvalue of $L_h^2$. There exist nonnegative functions $\chi_h,\psi_h\in L^2(\nu_2)$, normalized by $\norm{\chi_h}_{L^2(\nu_2)}=\norm{\psi_h}_{L^2(\nu_2)}=1$, such that
+\begin{equation}\label{eq:eigenpair}
+ L_h\chi_h=\lambda_h\chi_h, \qquad L_h^*\psi_h=\lambda_h\psi_h.
+\end{equation}
+They vanish on $D_h^c$, and each has a representative that is continuous and strictly positive on $D_h$.
+\end{lem}
+
+\begin{proof}
+On $L^2(D_h,\nu_2)$, the operator $L_h^2$ has kernel $q^2k_2(z,w)>0$.
+It is therefore positivity improving and irreducible. By \cite[Theorem~16]{ref8}, its spectral radius $r(L_h^2)=\lambda_h^2$ is positive and is an algebraically simple eigenvalue, with an eigenfunction $\chi_h$ positive $\nu_2$-almost everywhere on $D_h$.\\
+By the fact that $L_h$ commutes with $L_h^2$, we have
+\[
+ L_h^2(L_h\chi_h)=L_h(L_h^2\chi_h) =\lambda_h^2L_h\chi_h.
+\]
+Since $L_h\chi_h$ is nonnegative and nonzero, simplicity of $\lambda_h^2$ implies $L_h\chi_h=c\chi_h$ for some $c>0$. Applying $L_h$ once more yields $c^2=\lambda_h^2$, and hence $c=\lambda_h$.\\
+The adjoint $(L_h^2)^*$ has kernel $q^2k_2(w,z)$ on $D_h\times D_h$, and applying the same argument to $L_h^*$ gives a positive eigenfunction $\psi_h$ satisfying \eqref{eq:eigenpair}.\\
+Both eigenfunctions can be extended by zero to $D_h^c$ and normalized in $L^2(\nu_2)$. Furthermore, for $\nu_2$-almost every $z\in D_h$, we have
+\[
+ \chi_h(z)=\frac{q^2}{\lambda_h^2} \int_{D_h}k_2(z,w)\chi_h(w)\,\nu_2(dw), \qquad z\in D_h.
+\]
+By $k_2\in L^2(\nu_2\otimes\nu_2)$ and the positive definiteness of the corresponding matrix, we can use dominated convergence to show that the right-hand side of the above equation is continuous in $z$.\\
+As a result, $\chi_h$ is continuous and strictly positive on $D_h$. The same holds for $\psi_h$.
+\end{proof}
+
+\subsection{Continuity and limiting behavior of the spectral radius}
+
+We prove continuity of $\lambda_h$ by applying the following perturbation result to $L_h^2$.
+
+\begin{lem}[Isolated simple eigenvalues under norm perturbations]\label{lem:perturbation}
+Let $T_n,T$ be bounded operators on a Banach space such that $\norm{T_n-T}\to0$. Suppose that $\mu$ is an isolated, algebraically simple eigenvalue of $T$. Then, for all sufficiently large $n$, there is exactly one eigenvalue $\mu_n$ of $T_n$, counted with algebraic multiplicity, inside a sufficiently small contour enclosing $\mu$.
+Moreover, $\mu_n\to\mu$.
+\end{lem}
+
+\begin{proof}
+Choose a simple closed contour $\mathcal C$ in the resolvent set of $T$ whose interior contains $\mu$ and no other point of the spectrum of $T$. Its associated spectral subspace is one-dimensional. By \cite[Chapter~IV, Theorem~3.16]{ref9}, for all sufficiently large $n$, $\mathcal C$ also lies in the resolvent set of $T_n$, and the corresponding spectral subspace remains one-dimensional. Thus the interior of $\mathcal C$ contains exactly one algebraically simple eigenvalue $\mu_n$ of $T_n$.\\
+For any $\varepsilon>0$, choose a smaller such contour contained in $\{z\in\C:|z-\mu|<\varepsilon\}$. Applying the same theorem to this contour gives an eigenvalue of $T_n$ inside it for all sufficiently large $n$. By uniqueness, this eigenvalue is $\mu_n$. Hence $|\mu_n-\mu|<\varepsilon$ eventually, proving the claim.
+\end{proof}
+
+\noindent Let $h_n\to h$. Since $\1_{D_{h_n}}\to\1_{D_h}$ holds $\nu_2$-almost everywhere, the kernels in \eqref{eq:kh} satisfy $k_{h_n}\to k_h$ almost everywhere and
+\[
+ |k_{h_n}(z,w)-k_h(z,w)|^2\le4q^4k_2(z,w)^2.
+\]
+By $k_2\in L^2(\nu_2\otimes\nu_2)$ and dominated convergence,
+\begin{equation}\label{eq:continuity}
+ \norm{L_{h_n}^2-L_h^2}_{\HS}\longrightarrow0,
+\end{equation}
+where $\norm{\cdot}_{\HS}$ denotes the Hilbert--Schmidt norm.
+And then the convergence holds in operator norm. By \hyperref[lem:eigenpair]{Lemma~\ref*{lem:eigenpair}}, $\lambda_h^2$ is a nonzero simple eigenvalue of the compact operator $L_h^2$ and is therefore isolated. \hyperref[lem:perturbation]{Lemma~\ref*{lem:perturbation}} gives eigenvalues $\mu_n$ of $L_{h_n}^2$ such that $\mu_n\to\lambda_h^2$. By $|\mu_n|\le r(L_{h_n}^2)$, we have
+\[
+ \lambda_h^2\le\liminf_{n\to\infty}r(L_{h_n}^2).
+\]
+On the other hand, upper semicontinuity of the spectrum under norm perturbations \cite[Chapter~IV, Theorem~3.1]{ref9} gives
+\[
+ \limsup_{n\to\infty}r(L_{h_n}^2)\le r(L_h^2)=\lambda_h^2.
+\]
+It follows that $\lambda_{h_n}^2\to\lambda_h^2$ and then $\lambda_{h_n}\to\lambda_h$, which proves the continuity of $h\mapsto\lambda_h$.\\
+As $h\to\infty$, $D_h\to\emptyset$; therefore, the kernels $k_h\rightarrow 0$ almost everywhere.
+The same dominated-convergence argument yields $\norm{L_h^2}_{\HS}\to0$. Therefore
+\begin{equation}\label{eq:lambda-plus}
+ \lim_{h\to\infty}\lambda_h=0.
+\end{equation}
+As $h\to-\infty$, the kernels $k_h$ converge to $q^2k_2$ almost everywhere, and
+\begin{equation}\label{eq:plus-limit}
+ \norm{L_h^2-q^2P^2}_{\HS}\longrightarrow0.
+\end{equation}
+Since $P\1=\1$ and $P$ is a contraction, we have $r(P)=1$ and $r(q^2P^2)=q^2$, which can be shown to be algebraically simple in the same approach. By the same argument as above using \hyperref[lem:eigenpair]{Lemma~\ref*{lem:eigenpair}} and \hyperref[lem:perturbation]{Lemma~\ref*{lem:perturbation}}, we obtain
+\begin{equation}\label{eq:lambda-minus}
+ \lim_{h\to-\infty}\lambda_h=q.
+\end{equation}
+
+\subsection{Strict monotonicity of the spectral radius}
+
+Let $h_1<h_2$. Since $D_{h_2}\subsetneq D_{h_1}$, we have $0\le L_{h_2}^2\le L_{h_1}^2$ by the kernel formula \eqref{eq:kh}.\\
+We use the right eigenfunction $\chi_{h_2}$ and the left eigenfunction $\psi_{h_1}$ from \hyperref[lem:eigenpair]{Lemma~\ref*{lem:eigenpair}}. With their zero extension, we have $(L_{h_1}^2-L_{h_2}^2)\chi_{h_2}>0$ for every $z\in D_{h_1}\setminus D_{h_2}$:
+\[
+ (L_{h_1}^2\chi_{h_2})(z) =q^2\int_{D_{h_2}}k_2(z,w)\chi_{h_2}(w)\,\nu_2(dw)>0, \qquad (L_{h_2}^2\chi_{h_2})(z)=0.
+\]
+Since $\nu_2(D_{h_1}\setminus D_{h_2})>0$ and $\psi_{h_1}>0$ in this area, we have
+\[
+ \ip{\psi_{h_1}}{(L_{h_1}^2-L_{h_2}^2)\chi_{h_2}}>0.
+\]
+Consequently,
+\begin{align*}
+ \lambda_{h_1}^2\ip{\psi_{h_1}}{\chi_{h_2}} &=\ip{(L_{h_1}^2)^*\psi_{h_1}}{\chi_{h_2}}=\ip{\psi_{h_1}}{L_{h_1}^2\chi_{h_2}}\\
+ &=\lambda_{h_2}^2\ip{\psi_{h_1}}{\chi_{h_2}} +\ip{\psi_{h_1}}{(L_{h_1}^2-L_{h_2}^2)\chi_{h_2}}\\
+ &>\lambda_{h_2}^2\ip{\psi_{h_1}}{\chi_{h_2}},
+\end{align*}
+and therefore $\lambda_{h_1}>\lambda_{h_2}$.\\
+We have now proved all the properties of $\lambda_h$ stated in \hyperref[prop:spectral]{Proposition~\ref*{prop:spectral}}, and the existence of a unique finite level $h_*$ such that $\lambda_{h_*}=1$ easily follows.
+
+\subsection{Hypercontractivity}
+
+We will establish the hypercontractivity for sufficiently large powers of $P$. This property can be used to show $\chi_h\in L^4(\nu_2)$, which will be used in \hyperref[sec:supercritical]{Section~\ref*{sec:supercritical}}.
+\begin{lem}\label{lem:hypercontractivity}
+There is an integer $N\ge1$, depending only on $q$, such that for all $n\ge N$ and $f\in L^2(\nu_2)$,
+\begin{equation}\label{eq:hypercontractivity}
+ \norm{P^nf}_{L^4(\nu_2)}\le\norm{f}_{L^2(\nu_2)}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Along a forward path $(x_n)_{n\ge0}$, let $Y_n=(\phi_{x_n},\phi_{x_{n+1}})^{\mathsf T}$. The stationary pair chain satisfies
+\[
+ Y_{n+1}=BY_n+\xi_{n+1}, \qquad B=\begin{pmatrix}0&1\\-q^{-2}&2q^{-1}\end{pmatrix}, \qquad \xi_{n+1}=\begin{pmatrix}0\\\epsilon_{n+2}\end{pmatrix},
+\]
+where $\xi_{n+1}$ is centered Gaussian and independent of $\sigma(Y_0,\ldots,Y_n)$. The characteristic polynomial of $B$ is $(t-q^{-1})^2$ and its Jordan form yields $\norm{B^n}=O(nq^{-n})$. So $\norm{B^n}\to0$.\\
+Write $\gamma_2=\mathcal N(0,I_2)$ and set $X_n=\Sigma^{-1/2}Y_n$. Then $X_n\sim\gamma_2$. Thus for $1\le r<\infty$, the map
+\[
+ U:L^r(\nu_2)\longrightarrow L^r(\gamma_2), \qquad (Uf)(x)=f(\Sigma^{1/2}x),
+\]
+is an isometry. Define
+\[
+ C_n=\Sigma^{-1/2}B^n\Sigma^{1/2},
+\]
+and it follows that $\norm{C_n}\to0$ as $n\to\infty$.\\
+The conditional mean and covariance of $X_n$ given $X_0=x$ are
+\[
+ \E[X_n\mid X_0=x]=C_nx, \qquad \operatorname{Cov}(X_n\mid X_0=x)=I_2-C_nC_n^{\mathsf T}.
+\]
+For a standard Gaussian vector $W\sim\gamma_2$, define the Gaussian operator
+\[
+ (T_{C_n}g)(x) =\E\left[g\left(C_nx+ (I_2-C_nC_n^{\mathsf T})^{\frac{1}{2}}W\right)\right].
+\]
+This is the Mehler representation of the corresponding second quantization operator; see \cite[(7)]{ref10}. As a result, we have
+\[
+T_{C_n}g(X_0)=\E[g(X_n)|X_0]\quad\text{for all }g\in L^2(\gamma_2),
+\]
+and it follows that
+\[
+ UP^nf(x)=(P^nf)(\Sigma^{\frac{1}{2}}x)=\E[f(Y_n)|Y_0=\Sigma^{\frac{1}{2}}x]=\E[Uf(X_n)|X_0=x]=T_{C_n}Uf(x).
+\]
+Choose $N$ such that $\norm{C_n}\le1/\sqrt3$ for every $n\ge N$. Then Gaussian hypercontractivity \cite[Theorem~H]{ref11} gives
+\[
+ \norm{T_{C_n}g}_{L^4(\gamma_2)}\le\norm{g}_{L^2(\gamma_2)}.
+\]
+Taking $g=Uf$ and using the isometry of $U$, we obtain the hypercontractivity of $P^n$:
+\[
+ \norm{P^nf}_{L^4(\nu_2)} =\norm{T_{C_n}Uf}_{L^4(\gamma_2)} \le\norm{Uf}_{L^2(\gamma_2)} =\norm{f}_{L^2(\nu_2)},\qquad\forall n\ge N,
+\]
+which proves \eqref{eq:hypercontractivity}.
+\end{proof}
+\section{Strict positivity of $h_*$}\label{sec:positivity}
+In this section, we will show that the critical level $h_*\in\R$ is actually strictly positive.\\
+This is a direct consequence of the following lemma, which gives a lower bound on the spectral radius $\lambda_h$.
+\begin{lem}\label{lem:lower-bound}
+    For every $h\in\R$, we have
+\[
+\lambda_h\ge q\sqrt{\nu_2(D_h)}.
+\]
+\end{lem}
+\begin{proof}
+Take a forward path and choose consecutive $2k$ vertices $x_0,x_1,x_2,\ldots,x_{2k-1}$.
+Let
+\[
+    t_h=\nu_2(D_h)=\P(\phi_{x_0}\ge h,\phi_{x_1}\ge h).
+\]
+By positivity of the covariance in \eqref{eq:cov}, the Gaussian association theorem \cite{ref13} applies. Therefore,
+\[
+    \P(\phi_{x_0}\ge h,\ldots,\phi_{x_{2k-1}}\ge h)\ge \prod_{j=0}^{k-1}\P(\phi_{x_{2j}}\ge h,\phi_{x_{2j+1}}\ge h)=t_h^k.
+\]
+For any $n\in\N$, we can obtain from the definition that
+\[
+    \ip{\pi_h}{L_h^n\pi_h}=q^n\P(\phi_{x_0}\ge h,\ldots,\phi_{x_{n+1}}\ge h).
+\]
+Taking $n=2k-2$, we obtain
+\[
+    \ip{\pi_h}{L_h^{2k-2}\pi_h}\ge q^{2k-2}t_h^k.
+\]
+On the other hand, by the Cauchy--Schwarz inequality and $\norm{\pi_h}_{L^2(\nu_2)}=\sqrt{t_h}$, we have
+\[
+    \ip{\pi_h}{L_h^{2k-2}\pi_h}\le \norm{\pi_h}^2_{L^2(\nu_2)}\norm{L_h^{2k-2}}=t_h\norm{L_h^{2k-2}}.
+\]
+Combining the two estimates above gives
+\[
+    \norm{L_h^{2k-2}}^{1/(2k-2)}\ge qt_h^{(k-1)/(2k-2)}=q\sqrt{t_h},\qquad k\ge 2.
+\]
+Letting $k\to\infty$ and using Gelfand's formula, we obtain
+\[
+    \lambda_h\ge q\sqrt{t_h}= q\sqrt{\nu_2(D_h)}.
+\]
+\end{proof}
+\noindent Using \eqref{eq:reg-mean} and \eqref{eq:reg-cov}, we can get
+\[
+    \phi_{x_1}\mid\phi_{x_0}=a\sim \mathcal N\left(\frac{g_1}{g_0}a,g_0-\frac{g_1^2}{g_0}\right), \qquad a\in\R.
+\]
+Since $g_1/g_0=2q/(q^2+1)>0$, the positive conditional expectation implies
+\[
+\P(\phi_{x_1}\ge0\mid\phi_{x_0}=a)>\frac12,
+\qquad a>0.
+\]
+Consequently, 
+\[
+    \nu_2(D_0)=\P(\phi_{x_0}\ge0,\phi_{x_1}\ge0)=\E[\1_{\phi_{x_0}\ge0}\P(\phi_{x_1}\ge0\mid\phi_{x_0})]>\frac12\P(\phi_{x_0}\ge0)=\frac14,
+\]
+which directly implies $\lambda_0>\frac{q}{2}\ge 1$ and strict positivity of $h_*$ follows from strict monotonicity.
+\section{Supercritical case: $h<h_*$}\label{sec:supercritical}
+
+Fix $h<h_*$, so that $\lambda_h>1$ by \hyperref[prop:spectral]{Proposition~\ref*{prop:spectral}}. We now prove the first assertion of \hyperref[thm:main]{Theorem~\ref*{thm:main}}.\\
+For an oriented edge $e=(e^-,e^+)$, write
+\[
+    z_e=(\phi_{e^-},\phi_{e^+}), \qquad z_0=(\phi_{x^-},\phi_x).
+\]
+For $z\in\R^2$, let $\P_z$ and $\E_z$ denote probability and expectation under the conditional law given $z_0=z$. Define the active edges in generation $n$ by
+\[
+    Z_n^h :=\set{e\in T^+_{n,\mathrm{edge}}: \phi_w\geq h\text{ for every }w\in[x^-,e^+]}, \qquad n\geq0.
+\]
+With the filtration
+\[
+    \F_n:=\sigma(\phi_v:v\in T^+_{\leq n}),
+\]
+consider the adapted process
+\begin{equation}\label{eq:martingale}
+    M_n:=\lambda_h^{-n}\sum_{e\in Z_n^h}\chi_h(z_e), \qquad n\geq0.
+\end{equation}
+We now only consider the process started from an active edge, which means that $z_0\in D_h$ and thus $M_0=\chi_h(z_0)>0$.\\
+The conditional mean of the sum over the child edges of an active edge $e$ is $(L_h\chi_h)(z_e)$. Consequently, the Markov property gives the martingale property
+\begin{align*}
+    \E[M_{n+1}\mid\F_n] &=\lambda_h^{-(n+1)} \sum_{e\in Z_n^h}(L_h\chi_h)(z_e)\\
+    &=\lambda_h^{-n}\sum_{e\in Z_n^h}\chi_h(z_e) =M_n.
+\end{align*}
+And nonnegativity gives that $M_n$ converges almost surely to a limit $M_\infty\ge0$.\\
+Let
+\[
+    F_n(z):=\E_z[M_n^2],\qquad n\geq0.
+\]
+We will show that
+\begin{equation}\label{eq:moment-bound}
+    \sup_{n\geq0}F_n(z)<\infty \quad\text{for $\nu_2$-almost every }z\in D_h,
+\end{equation}
+and as a result $\P_z(M_\infty>0)>0$ for $\nu_2$-almost every $z\in D_h$ by $L^2$ convergence. \\
+Define the active edges in generation $n$ below the child $y_i$ of $x$ by
+\[
+    Z_n^h(i) :=\left\{e\in T^+_{n+1,\mathrm{edge}}:
+        \begin{array}{l}
+        e^+\in T^+_{y_i,x},\\
+        \phi_w\geq h\text{ for every }w\in[x,e^+]
+        \end{array}\right\},
+\]
+and the corresponding process started from $(x,y_i)$ by
+\[
+    M_n^i:=\lambda_h^{-n}\sum_{e\in Z_n^h(i)}\chi_h(z_e).
+\]
+Then
+\begin{equation}\label{eq:split}
+    M_{n+1} =\lambda_h^{-1}\sum_{i=1}^q M_n^i.
+\end{equation}
+Let $z_i=(\phi_x,\phi_{y_i})$ for $1\leq i\leq q$. By the Markov property,
+\[
+    \E[M_n^i\mid\F_1]=\chi_h(z_i), \qquad \E[(M_n^i)^2\mid\F_1]=F_n(z_i).
+\]
+Moreover, conditionally on $\F_1$, the independence of the forward subtrees below the distinct children gives
+\[
+    \E[M_n^iM_n^j\mid\F_1] =\chi_h(z_i)\chi_h(z_j)\quad\text{for }i\ne j.
+\]
+Define
+\[
+    G(z):=\E_z\!\left[ \sum_{i\ne j}\chi_h(z_i)\chi_h(z_j)\right],\qquad z\in D_h,
+\]
+and extend $F_n$ and $G$ by zero outside $D_h$.\\
+Taking conditional second moments in \eqref{eq:split} and using the above equalities yields
+\begin{equation}\label{eq:moment-rec}
+    F_{n+1}(z) =\lambda_h^{-2}(L_hF_n(z)+G(z)),
+\end{equation}
+for almost every $z\in D_h$.\\
+Next we estimate the growth of $F_n$. For every integer $k\geq1$, the inequality $Q_h^kf\leq P^kf$ for $f\geq0$ gives
+\[
+    \chi_h =\left(\frac{q}{\lambda_h}\right)^k Q_h^k\chi_h \leq\left(\frac{q}{\lambda_h}\right)^k P^k\chi_h.
+\]
+Choose $k$ large enough so that the hypercontractivity \eqref{eq:hypercontractivity} applies. Then
+\[
+    \norm{\chi_h}_{L^4(\nu_2)} \leq\left(\frac{q}{\lambda_h}\right)^k \norm{P^k\chi_h}_{L^4(\nu_2)} \leq\left(\frac{q}{\lambda_h}\right)^k \norm{\chi_h}_{L^2(\nu_2)}<\infty.
+\]
+As a result $\chi_h^2\in L^2(\nu_2)$, and Cauchy--Schwarz gives
+\begin{equation}\label{eq:Ch}
+    C_h:=\int\psi_h\chi_h^2\,d\nu_2 \leq\norm{\psi_h}_{L^2(\nu_2)} \norm{\chi_h}_{L^4(\nu_2)}^2<\infty.
+\end{equation}
+For nonnegative $u_1,\ldots,u_q$, we have the simple inequality
+\[
+    \sum_{i\ne j}u_i u_j\leq(q-1)\sum_{i=1}^q u_i^2.
+\]
+It follows that
+\begin{equation}\label{eq:G-integrable}
+    0\leq G\leq(q-1)L_h(\chi_h^2),
+\end{equation}
+which gives $G\in L^2(\nu_2)$, and therefore $F_n\in L^2(\nu_2)$ for every $n\ge0$ by applying \eqref{eq:moment-rec} recursively.\\
+Set
+\[
+    a_n:=\int\psi_h F_n\,d\nu_2.
+\]
+Since $L_h^*\psi_h=\lambda_h\psi_h$, \eqref{eq:moment-rec} gives
+\begin{align*}
+    a_{n+1} &=\lambda_h^{-2}\int\psi_h L_hF_n\,d\nu_2 +\lambda_h^{-2}\int\psi_h G\,d\nu_2\\
+    &=\lambda_h^{-2}\int(L_h^*\psi_h)F_n\,d\nu_2 +\lambda_h^{-2}\int\psi_h G\,d\nu_2\\
+    &=\lambda_h^{-1}a_n +\lambda_h^{-2}\int\psi_h G\,d\nu_2.
+\end{align*}
+Furthermore, \eqref{eq:G-integrable} implies
+\begin{align*}
+    \int\psi_h G\,d\nu_2 &\leq(q-1)\int\psi_h L_h(\chi_h^2)\,d\nu_2\\
+    &=(q-1)\int(L_h^*\psi_h)\chi_h^2\,d\nu_2 =(q-1)\lambda_h C_h.
+\end{align*}
+Therefore,
+\begin{align*}
+a_{n+1} &\leq\lambda_h^{-1}a_n+\frac{q-1}{\lambda_h}C_h\\
+    &\leq\lambda_h^{-(n+1)}a_0+\frac{q-1}{\lambda_h}C_h\sum_{j=0}^{n}\lambda_h^{-j}\\
+    &\leq a_0+\frac{q-1}{\lambda_h-1}C_h.
+\end{align*}
+In particular, $\sup_{n\geq0}a_n<\infty$.\\
+Conditional Jensen's inequality implies
+\[
+    M_n^2\leq\E[M_{n+1}^2\mid\F_n],
+\]
+so that $F_n(z)\leq F_{n+1}(z)$ for $\nu_2$-almost every $z$. By monotone convergence,
+\[
+    \int\psi_h(z)\lim_{n\to\infty}F_n(z)\,d\nu_2(z) =\lim_{n\to\infty}a_n<\infty.
+\]
+Since $\psi_h>0$ almost everywhere on $D_h$, this proves \eqref{eq:moment-bound}.\\
+Consequently, for $\nu_2$-almost every $z\in D_h$, the martingale converges in $L^2(\P_z)$ and
+\[
+    \E_z[M_\infty]=\E_z[M_0]=\chi_h(z)>0.
+\]
+Thus $\P_z(M_\infty>0)>0$ for $\nu_2$-almost every $z\in D_h$. On $\{M_\infty>0\}$, every generation $Z_n^h$ is nonempty, so the level set contains an infinite component with positive probability. The law of the GMM is invariant under tree automorphisms and is mixing since $g_d\to0$. Applying the weak law of large numbers in \cite[Corollary~10]{ref12} to the indicators of membership in an infinite component, as in \cite[proof of Proposition 3.3]{ref1}, we conclude that percolation occurs almost surely for $h<h_*$.
+\section{Critical and subcritical cases: \texorpdfstring{$h\ge h_*$}{h >= h*}}\label{sec:subcritical}
+
+We now prove the second assertion of \hyperref[thm:main]{Theorem~\ref*{thm:main}}. Fix $h>h_*$ first, so that $\lambda_h<1$.\\
+Using the notation of \hyperref[sec:supercritical]{Section~\ref*{sec:supercritical}}, define the extinction and survival probabilities
+\[
+    q_h(z):=\P_z(Z_n^h=\varnothing\text{ for some }n\geq0), \qquad s_h(z):=1-q_h(z).
+\]
+In particular, $q_h=1$ and $s_h=0$ on $D_h^c$. Besides, $0\leq s_h\leq1$ and $s_h\in L^2(\nu_2)$.\\
+Conditionally on $\F_1$, independence of the forward subtrees below $y_1,\ldots,y_q$ gives
+\[
+    \P\!\left( \bigcap_{i=1}^q \{Z_n^h(i)=\varnothing\text{ for some }n\geq0\} \,\middle|\,\F_1\right) =\prod_{i=1}^q q_h(z_i).
+\]
+It follows that
+\[
+    q_h(z) =\1_{D_h^c}(z) +\1_{D_h}(z)\E_z\!\left[\prod_{i=1}^q q_h(z_i)\right].
+\]
+For $z\in D_h$, this is equivalent to
+\begin{equation}\label{eq:survival}
+    s_h(z) =\E_z\!\left[1-\prod_{i=1}^q(1-s_h(z_i))\right].
+\end{equation}
+For $u_1,\ldots,u_q\in[0,1]$, the elementary inequality
+\begin{equation}\label{eq:simple}
+    1-\prod_{i=1}^q(1-u_i)\leq\sum_{i=1}^q u_i
+\end{equation}
+therefore gives
+\begin{equation}\label{eq:survival-est}
+    0\leq s_h(z)\leq\E_z\!\left[\sum_{i=1}^q s_h(z_i)\right]=(L_hs_h)(z).
+\end{equation}
+Suppose that $s_h$ is nonzero in $L^2(\nu_2)$. Then positivity of $L_h$ implies
+\[
+    0\leq s_h\leq L_h^n s_h,\qquad n\geq1,
+\]
+which gives $\norm{L_h^n}\geq1$ for every $n\geq1$. By Gelfand's formula, we have
+\[
+    \lambda_h=r(L_h) =\lim_{n\to\infty}\norm{L_h^n}^{1/n}\geq1.
+\]
+This contradicts $\lambda_h<1$. Hence $s_h=0$ $\nu_2$-almost everywhere, and the forward component from any fixed oriented edge is almost surely finite. \\
+Every infinite component contains an infinite path in some forward tree. Since $T$ has countably many oriented edges, almost surely all components of $\{\phi\ge h\}$ are finite. This proves the subcritical case.\\
+Next fix $h=h_*$, so that $\lambda_h=1$. We now prove the critical case.\\
+Note that \eqref{eq:survival} and \eqref{eq:survival-est} also hold for $h=h_*$. Using the left eigenfunction, we have
+\[
+    0\leq\ip{\psi_h}{L_hs_h-s_h}
+    =\ip{L_h^*\psi_h}{s_h}-\ip{\psi_h}{s_h}
+    =0.
+\]
+Since $\psi_h>0$ on $D_h$, this implies that $s_h=L_hs_h$ and hence $L^2_h s_h=s_h$ almost everywhere on $D_h$. Suppose that $s_h$ is nonzero in $L^2(\nu_2)$. Then the simplicity of $\lambda_h^2$ gives
+\[
+    s_h=c\chi_h\qquad{\text{almost everywhere on }}D_h,
+\]
+for some $c>0$. Thus $s_h$ is strictly positive almost everywhere on $D_h$.\\
+Applying Fubini's theorem, we can show that for almost every fixed $b\ge h$, we have $s_h(b,c)>0$ for almost every $c\ge h$.\\
+On the other hand, for two distinct children $y_1,y_2$ of $x$, \eqref{eq:cov} and \eqref{eq:reg-cov} yield
+\[
+    \Cov\!\left(
+        \begin{pmatrix}
+            \phi_{y_1}\\
+            \phi_{y_2}
+        \end{pmatrix}
+        \,\middle|\,z_0=z
+    \right)
+    =
+    \sigma^2
+    \begin{pmatrix}
+        1&-(q^2-1)^{-1}\\
+        -(q^2-1)^{-1}&1
+    \end{pmatrix}.
+\]
+Since $q\geq2$, this matrix is positive definite. Hence the conditional law of $(\phi_{y_1},\phi_{y_2})$ under $\P_z$ has a strictly positive density on $\R^2$.\\
+For $z=(a,b)$, write $z_i=(b,\phi_{y_i})$, $i=1,2$. Then, for almost every $z\in D_h$
+\[
+    \P_z\bigl(s_h(z_1)>0,s_h(z_2)>0\bigr)\ge \P_z\bigl(\phi_{y_1}>h,\phi_{y_2}>h\bigr)>0.
+\]
+Consequently,
+\[
+    \E_z[s_h(z_1)s_h(z_2)]>0
+\]
+for $\nu_2$-almost every $z\in D_h$.\\
+Let $v=1-(1-u_1)(1-u_2)$. Applying \eqref{eq:simple} to $v,u_3,\ldots,u_q$, we obtain
+\[
+    1-\prod_{i=1}^q(1-u_i)
+    \leq \sum_{i=1}^q u_i-u_1u_2.
+\]
+Thus, by \eqref{eq:survival}, for $\nu_2$-almost every $z\in D_h$,
+\begin{align*}
+    s_h(z)
+    &=\E_z\!\left[1-\prod_{i=1}^q(1-s_h(z_i))\right]\\
+    &\leq L_hs_h(z)-\E_z[s_h(z_1)s_h(z_2)]\\
+    &<L_hs_h(z),
+\end{align*}
+which yields a contradiction. Hence $s_h=0$ almost everywhere on $D_h$. By the same argument as in the subcritical case, all components of $\{\phi\geq h_*\}$ are almost surely finite.\\
+This proves the assertion for $h\ge h_*$ and completes the proof of \hyperref[thm:main]{Theorem~\ref*{thm:main}}.\\
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{ref1}
+A.-S.~Sznitman.
+Coupling and an application to level-set percolation of the Gaussian free field.
+\emph{Electronic Journal of Probability}, \textbf{21}, Paper No.~35, 26~pp., 2016.
+\href{https://doi.org/10.1214/16-EJP4563}{doi:10.1214/16-EJP4563}.
+
+\bibitem{ref2}
+H.~Sakagawa.
+Entropic repulsion for a Gaussian lattice field with certain finite range interaction.
+\emph{Journal of Mathematical Physics}, \textbf{44}(7):2939--2951, 2003.
+\href{https://doi.org/10.1063/1.1581354}{doi:10.1063/1.1581354}.
+
+\bibitem{ref3}
+N.~Kurt.
+Maximum and entropic repulsion for a Gaussian membrane model in the critical dimension.
+\emph{The Annals of Probability}, \textbf{37}(2):687--725, 2009.
+\href{https://doi.org/10.1214/08-AOP417}{doi:10.1214/08-AOP417}.
+
+\bibitem{ref4}
+A.~Cipriani, B.~Dan, and R.~S.~Hazra.
+The scaling limit of the membrane model.
+\emph{The Annals of Probability}, \textbf{47}(6):3963--4001, 2019.
+\href{https://doi.org/10.1214/19-AOP1351}{doi:10.1214/19-AOP1351}.
+
+\bibitem{ref5}
+A.~Chiarini and M.~Nitzschner.
+Phase transition for level-set percolation of the membrane model in dimensions $d\geq5$.
+\emph{Journal of Statistical Physics}, \textbf{190}(3), Paper No.~59, 30~pp., 2023.
+\href{https://doi.org/10.1007/s10955-023-03072-z}{doi:10.1007/s10955-023-03072-z}.
+
+\bibitem{ref6}
+A.~Cipriani, B.~Dan, R.~S.~Hazra, and R.~Ray.
+Maximum of the membrane model on regular trees.
+\emph{Journal of Statistical Physics}, \textbf{190}(1), Paper No.~25, 32~pp., 2023.
+\href{https://doi.org/10.1007/s10955-022-03043-w}{doi:10.1007/s10955-022-03043-w}.
+
+\bibitem{ref7}
+A.~Ab\"acherli and J.~\v Cern\'y.
+Level-set percolation of the Gaussian free field on regular graphs I: Regular trees.
+\emph{Electronic Journal of Probability}, \textbf{25}, Paper No.~65, 24~pp., 2020.
+\href{https://doi.org/10.1214/20-EJP468}{doi:10.1214/20-EJP468}.
+
+\bibitem{ref8}
+I.~Birindelli, E.~Mitidieri, and G.~Sweers.
+Existence of the principal eigenvalue for cooperative elliptic systems in a general domain.
+\href{https://www.researchgate.net/publication/2610090_Existence_of_the_Principal_Eigenvalue_for_Cooperative_Elliptic_Systems_in_a_General_Domain/link/00b4953273309448ea000000/download?_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6InB1YmxpY2F0aW9uIiwicGFnZSI6InB1YmxpY2F0aW9uIn19}
+{English preprint, July 23, 1997, 23~pp.}
+Published in \emph{Differential Equations},
+\textbf{35}(3):326--334, 1999.
+
+\bibitem{ref9}
+T.~Kato.
+\emph{Perturbation Theory for Linear Operators}.
+Classics in Mathematics. Springer, Berlin, 1995.
+Reprint of the 1980 edition.
+\href{https://doi.org/10.1007/978-3-642-66282-9}{doi:10.1007/978-3-642-66282-9}.
+
+\bibitem{ref10}
+J.~S.~Howland.
+Dilations and Mehler's kernel.
+\emph{Integral Equations and Operator Theory}, \textbf{2}(1):130--137, 1979.
+\href{https://doi.org/10.1007/BF01729365}{doi:10.1007/BF01729365}.
+
+\bibitem{ref11}
+J.~M.~Lindsay.
+Gaussian hypercontractivity revisited.
+\emph{Journal of Functional Analysis}, \textbf{92}(2):313--324, 1990.
+\href{https://doi.org/10.1016/0022-1236(90)90053-N}{doi:10.1016/0022-1236(90)90053-N}.
+
+\bibitem{ref12}
+R.~Pemantle.
+Automorphism invariant measures on trees.
+\emph{The Annals of Probability}, \textbf{20}(3):1549--1566, 1992.
+\href{https://doi.org/10.1214/aop/1176989706}{doi:10.1214/aop/1176989706}.
+\bibitem{ref13}
+L.~D.~Pitt.
+Positively correlated normal variables are associated.
+\emph{The Annals of Probability}, \textbf{10}(2):496--499, 1982.
+\href{https://doi.org/10.1214/aop/1176993872}
+{doi:10.1214/aop/1176993872}.
+\bibitem{Muirhead2024}
+S.~Muirhead.
+Percolation of strongly correlated Gaussian fields II.
+Sharpness of the phase transition.
+\emph{The Annals of Probability}, \textbf{52}(3):838--881, 2024.
+\href{https://doi.org/10.1214/23-AOP1673}
+{doi:10.1214/23-AOP1673}.
+
+\bibitem{MuirheadSevero2024}
+S.~Muirhead and F.~Severo.
+Percolation of strongly correlated Gaussian fields, I:
+Decay of subcritical connection probabilities.
+\emph{Probability and Mathematical Physics}, \textbf{5}(2):357--412, 2024.
+\href{https://doi.org/10.2140/pmp.2024.5.357}
+{doi:10.2140/pmp.2024.5.357}.
+
+\bibitem{AbacherliSznitman2018}
+A.~Ab\"acherli and A.-S.~Sznitman.
+Level-set percolation for the Gaussian free field on a transient tree.
+\emph{Annales de l'Institut Henri Poincar\'e,
+Probabilit\'es et Statistiques}, \textbf{54}(1):173--201, 2018.
+\href{https://doi.org/10.1214/16-AIHP799}
+{doi:10.1214/16-AIHP799}.
+
+\bibitem{CernyLocher2025}
+J.~\v{C}ern\'y and R.~Locher.
+Critical and near-critical level-set percolation
+of the Gaussian free field on regular trees.
+\emph{Annales de l'Institut Henri Poincar\'e,
+Probabilit\'es et Statistiques}, \textbf{61}(1):746--767, 2025.
+\href{https://doi.org/10.1214/23-AIHP1436}
+{doi:10.1214/23-AIHP1436}.
+
+\bibitem{CernyLocherScaling2025}
+J.~\v{C}ern\'y and R.~Locher.
+Scaling limits for the critical level-set percolation
+of the Gaussian free field on regular trees.
+Preprint, 2025.
+\href{https://arxiv.org/abs/2510.14786}
+{arXiv:2510.14786}.
+
+\bibitem{DrewitzGalloPrevost2024}
+A.~Drewitz, G.~Gallo, and A.~Pr\'evost.
+Generating Galton--Watson trees using random walks
+and percolation for the Gaussian free field.
+\emph{The Annals of Applied Probability}, \textbf{34}(3):2844--2884, 2024.
+\href{https://doi.org/10.1214/23-AAP2022}
+{doi:10.1214/23-AAP2022}.
+\end{thebibliography}
+\end{document}
